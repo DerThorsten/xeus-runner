@@ -93,6 +93,10 @@ export function createKernelType(input: string): KernelType {
     specName = `x${input}`; // Requested C version.
     packageName = 'xeus-cpp';
     language = 'C';
+  } else if (input === 'haskell') {
+    // 'xeus-haskell' is a metapackage, the kernels are in 'xeus-haskell-mhs' (MicroHs) and
+    // 'xeus-haskell-ghc'. Default Haskell is MicroHs.
+    packageName = 'xeus-haskell-mhs';
   }
 
   return { packageName, specName, language };

@@ -325,7 +325,7 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
     this.log(LogLevel.Debug, 'maybePatch', name);
     // Export extra symbols from kernel JS modules.  Should be upstreamed.
     // Also if using node need to add readAsync,
-    const needExports = ['bin/xlua.js', 'bin/xhaskell.js', 'bin/xlfortran.js'].includes(name);
+    const needExports = ['bin/xlua.js', 'bin/xhaskell-mhs.js', 'bin/xlfortran.js'].includes(name);
     const needReadAsync = name.startsWith('bin/') && isNode();
     if (needExports || needReadAsync) {
       const encoder = new TextEncoder();
