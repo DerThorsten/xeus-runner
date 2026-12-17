@@ -55,19 +55,23 @@ export function createKernelType(input: string): KernelType {
     input = input.slice(1);
   }
 
-  // Support both 'c++' and 'cpp' for C++.
   if (input.startsWith('c++')) {
+    // Support both 'c++' and 'cpp' for C++.
     input = `cpp${input.slice(3)}`;
-  }
-
-  // Default Fortran is LFortran.
-  if (input === 'fortran') {
+  } else if (input === 'fortran') {
+    // Default Fortran is LFortran.
     input = 'lfortran';
+  } else if (input === 'haskell') {
+    // 'xeus-haskell' is a metapackage, the kernels are in 'xeus-haskell-mhs' (MicroHs) and
+    // 'xeus-haskell-ghc' (GHC). Default Haskell is MicroHs.
+    input = 'haskell-mhs';
   }
 
   let language: string | undefined;
   if (input === 'lfortran') {
     language = 'LFortran'; // Capitalise first 2 letters.
+  } else if (input === 'haskell-mhs') {
+    language = 'Haskell';
   } else {
     // Default is to capitalise first letter.
     language = input.length > 0 ? input[0].toUpperCase() + input.slice(1) : '';
