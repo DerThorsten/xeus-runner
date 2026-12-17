@@ -18,6 +18,7 @@ describe('createKernelType', () => {
     ['fortran', { packageName: 'xeus-lfortran', language: 'LFortran' }],
     ['lfortran', { packageName: 'xeus-lfortran', language: 'LFortran' }],
     ['haskell', { packageName: 'xeus-haskell-mhs', language: 'Haskell' }],
+    ['haskell-mhs', { packageName: 'xeus-haskell-mhs', language: 'Haskell' }],
     ['lua', { packageName: 'xeus-lua', language: 'Lua' }],
     ['octave', { packageName: 'xeus-octave', language: 'Octave' }],
     ['python', { packageName: 'xeus-python', language: 'Python' }],
