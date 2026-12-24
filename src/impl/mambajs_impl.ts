@@ -220,6 +220,17 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
     this.patchFetch();
 
     await super.initialize(options);
+
+    // The interpreter is started when the kernel is created, and some libraries need it as soon
+    // as they are loaded (e.g. matplotlib's ft2font, or R's dplyr).
+    if (!this.isWorker) {
+      await loadSharedLibs({
+        sharedLibs: this._installedData!.sharedLibs,
+        prefix: '/',
+        Module: this.Module,
+        logger: console,
+      });
+    }
     this._progress(1, 'Kernel ready');
 
     // Patched fetch no longer needed, assuming we don't support adding/removing packages whilst the
@@ -264,15 +275,6 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
         prefix: '/',
         Module: this.Module,
         verbose: false,
-      });
-    }
-
-    if (!this.isWorker) {
-      await loadSharedLibs({
-        sharedLibs: this._installedData!.sharedLibs,
-        prefix: '/',
-        Module: this.Module,
-        logger: console,
       });
     }
   }
